@@ -7,14 +7,19 @@ from app.database import get_session
 from passlib.context import CryptContext
 from datetime import datetime, timedelta, timezone
 from app.models.user import User
+from app.enums import UserRole
+
+import os
+from dotenv import load_dotenv
 
 
+load_dotenv()
 
-
-# Налаштування для JWT (у майбутньому ці дані краще винести в змінні середовища .env)
-SECRET_KEY = "your-very-secret-key-keep-it-safe"  # Секретний ключ для підпису токена
-ALGORITHM = "HS256"  # Алгоритм шифрування
-ACCESS_TOKEN_EXPIRE_MINUTES = 30  # Час життя токена (наприклад, 30 хвилин)
+SECRET_KEY = os.getenv('SECRET_KEY')  # Секретний ключ для підпису токена
+if not SECRET_KEY or not SECRET_KEY.strip():
+    raise ValueError('УВАГА! Секретний ключ відсутній')
+ALGORITHM = os.getenv('ALGORITHM', "HS256")  # Алгоритм шифрування
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv('ACCESS_TOKEN_EXPIRE_MINUTES', '30'))  # Час життя токена (наприклад, 30 хвилин)
 
 pwd_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
 
@@ -80,6 +85,17 @@ def get_current_user(
 
 def get_current_admin(current_user: User = Depends(get_current_user)) -> User:
     # Перевіряємо поле ролі у цього конкретного користувача
-    if current_user.role != "admin" and current_user.role != "director":
+    if current_user.role not in (UserRole.ADMIN, UserRole.DIRECTOR):
         raise HTTPException(status_code=403, detail="Доступ дозволено лише адміністратору!")
     return current_user
+
+
+def require_roles(*allowed_roles: UserRole):
+    def role_checker(current_user: User = Depends(get_current_user)):
+        if current_user.role not in allowed_roles:
+            raise HTTPException(status_code = status.HTTP_403_FORBIDDEN, 
+                detail=f"Доступ заборонений")
+        return current_user
+    return role_checker
+
+

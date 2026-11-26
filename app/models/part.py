@@ -9,11 +9,6 @@ if TYPE_CHECKING:
 
 
 
-
-
-
-
-
 class PartBase(SQLModel):
     title: str = Field(min_length=2, max_length=150) # назва
     number_part: str = Field(min_length=2, max_length=100) # номер запчастини

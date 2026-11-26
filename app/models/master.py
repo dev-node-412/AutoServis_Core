@@ -40,7 +40,7 @@ class MasterCreate(MasterBase):
 class MasterRead(MasterBase):
     # переглянути
     id: int
-    service_id: int
+    service_id: Optional[int] = None
 
 
 

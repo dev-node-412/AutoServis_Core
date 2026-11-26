@@ -45,7 +45,7 @@ class OrderCreate(OrderBase):
 class OrderRead(OrderBase):
     # переглянути
     id: int
-    price_id: int
+    price_id: Optional[int] = None
 
 
 

@@ -12,8 +12,8 @@ if TYPE_CHECKING:
 
 class PriceBase(SQLModel):
     amount: float = Field(ge=1) # ціна
-    price_type: str = 'роздрібна'
-    currency: str = 'UAH'
+    price_type: str = Field(default='роздрібна', min_length=2, max_length=15)
+    currency: str = Field(default='UAH', min_length=2, max_length=15)
     valid_from: datetime = Field(default_factory=lambda:datetime.now(timezone.utc))
     is_active: bool = Field(default=True)
 
@@ -53,8 +53,8 @@ class PriceRead(PriceBase):
 class PriceUpdate(SQLModel):
     # оновити
     amount: Optional[float] = Field(default=None, ge=1) # ціна
-    price_type: Optional[str] = None
-    currency: Optional[str] = None
+    price_type: Optional[str] = Field(default=None, min_length=2, max_length=15)
+    currency: Optional[str] = Field(default=None, min_length=2, max_length=15)
     is_active: Optional[bool] = Field(default=None)
     
     

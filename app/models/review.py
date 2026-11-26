@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 class ReviewBase(SQLModel):
     created_at: datetime = Field(default_factory=lambda:datetime.now(timezone.utc))
     text: str = Field(min_length=2, max_length=250)
+    rating: Optional[int] = Field(default=None, ge=1, le= 5)
     is_active: bool = Field(default=True)
 
 
@@ -34,12 +35,13 @@ class ReviewCreate(ReviewBase):
 class ReviewRead(ReviewBase):
     # переглянути
     id: int
-    order_id: int
+    order_id: Optional[int] = None
 
 
 
 class ReviewUpdate(SQLModel):
     # оновлення
     text: Optional[str] = Field(default=None, min_length=2, max_length=250)
+    rating: Optional[int] = Field(default=None, ge=1, le= 5)
     is_active: Optional[bool] = Field(default=None)
     

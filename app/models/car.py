@@ -10,8 +10,8 @@ class CarBase(SQLModel):
     car_make: str = Field(min_length=2, max_length=150) # марка авто
     number_auto: str = Field(min_length=2, max_length=15)
     vin_code: str = Field(min_length=2, max_length=50)
-    type_of_fuel: Optional[str] = Field(min_length=2, max_length= 25) # вид палива
-    mileage: Optional[str] = Field(min_length=2, max_length=50) # пробіг авто
+    type_of_fuel: Optional[str] = Field(default=None, min_length=2, max_length= 25) # вид палива
+    mileage: Optional[int] = Field(default=None, ge=0) # пробіг авто
     is_active: bool = Field(default=True)
 
 
@@ -28,23 +28,15 @@ class Car(CarBase, table=True): # авто
 
 
 
-
-
-
-
-
-
-
 class CarCreate(CarBase):
     # створити
     pass 
 
 
 
-
 class CarRead(CarBase):
     id: int
-    client_id: int
+    client_id: Optional[int] = None
 
 
 
@@ -53,7 +45,7 @@ class CarUpdate(SQLModel):
     car_make: Optional[str] = Field(default=None, min_length=2, max_length=150) # марка авто
     number_auto: Optional[str] = Field(default=None, min_length=2, max_length=15)
     type_of_fuel: Optional[str] = Field(default=None, min_length=2, max_length= 25) # вид палива
-    mileage: Optional[str] = Field(default=None, min_length=2, max_length=50) # пробіг авто
+    mileage: Optional[int] = Field(default=None, ge=0) # пробіг авто
     is_active: Optional[bool] = Field(default=None)
     
     

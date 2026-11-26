@@ -38,7 +38,7 @@ class CheckCreate(CheckBase):
 class CheckRead(CheckBase):
     # переглянути
     id: int
-    order_id: int
+    order_id: Optional[int] = None
 
 
 

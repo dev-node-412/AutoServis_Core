@@ -57,7 +57,7 @@ class ServiceCreate(ServiceBase):
 class ServiceRead(ServiceBase):
     # переглянути
     id: int
-    city_id: int
+    city_id: Optional[int] = None
 
 
 

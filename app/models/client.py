@@ -14,7 +14,7 @@ class ClientBase(SQLModel):
     last_name: str = Field(min_length=2, max_length=50) # прізвище
     phone: str = Field(min_length=2, max_length=50)
     email: Optional[str] = Field(default=None, max_length=50, unique=True)
-
+    is_active: bool = Field(default=True)
 
 
 
@@ -43,6 +43,7 @@ class ClientCreate(ClientBase):
 
 class ClientRead(ClientBase):
     id: int
+    
 
 
 
@@ -51,6 +52,6 @@ class ClientUpdate(SQLModel):
     first_name: Optional[str] = Field(default=None, min_length=2, max_length=50) # ім'я
     last_name: Optional[str] = Field(default=None, min_length=2, max_length=50) # прізвище
     phone: Optional[str] = Field(default=None, min_length=2, max_length=50)
-    email: Optional[str] = Field(default=None, max_length=50, unique=True)
-    
+    email: Optional[str] = Field(default=None, max_length=50)
+    is_active: Optional[bool] = Field(default=None)
     

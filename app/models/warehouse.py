@@ -43,7 +43,7 @@ class WarehouseCreate(WarehouseBase):
 
 class WarehouseRead(WarehouseBase):
     id: int
-    city_id: int
+    city_id: Optional[int] = Field(default=None)
 
 
 
